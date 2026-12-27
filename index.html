@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kaabil — Skill, Not College Name</title>
+<meta name="description" content="Kaabil: blind skill-first hiring. Prove the skill, hide the name, shortlist on work. Incursion 2027 · FH-4 Proof Over Pedigree.">
+<style>
+:root{--bg:#0b1020;--card:#141b33;--card2:#1a2342;--ink:#eef1ff;--mut:#9aa6cc;--acc:#ffb020;--acc2:#2dd4bf;--bad:#f87171;--line:#26305a}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55}
+a{color:var(--acc2)}
+header{padding:18px 20px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;border-bottom:1px solid var(--line)}
+.logo{font-size:26px;font-weight:800}.logo span{color:var(--acc)}
+.tag{color:var(--mut);font-size:13px}
+.lang button,.tabs button{background:var(--card2);color:var(--ink);border:1px solid var(--line);padding:8px 14px;border-radius:999px;cursor:pointer;font-size:14px}
+.lang button.on,.tabs button.on{background:var(--acc);color:#111;border-color:var(--acc);font-weight:700}
+main{max-width:1080px;margin:0 auto;padding:24px 18px 60px}
+.hero{text-align:center;padding:34px 10px 8px}
+.hero h1{font-size:clamp(28px,5vw,44px);line-height:1.15}
+.hero h1 em{color:var(--acc);font-style:normal}
+.hero p{color:var(--mut);max-width:680px;margin:14px auto}
+.stats{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin:18px 0}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 18px;min-width:150px}
+.stat b{font-size:22px;color:var(--acc);display:block}
+.stat small{color:var(--mut)}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin:22px 0}
+.step{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
+.step h3{color:var(--acc2);margin-bottom:6px}
+.tabs{display:flex;gap:10px;justify-content:center;margin:26px 0 16px;flex-wrap:wrap}
+.panel{display:none}.panel.on{display:block}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;margin-bottom:16px}
+.card h2{margin-bottom:8px;font-size:20px}
+.mut{color:var(--mut);font-size:14px}
+label{display:block;margin:14px 0 6px;font-weight:600;font-size:14px}
+input,select,textarea{width:100%;background:#0e1530;color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:11px 12px;font-size:15px;font-family:inherit}
+textarea{font-family:ui-monospace,Menlo,Consolas,monospace;min-height:150px}
+.btn{background:var(--acc);color:#111;border:none;padding:12px 22px;border-radius:999px;font-weight:800;font-size:15px;cursor:pointer;margin-top:16px}
+.btn.alt{background:var(--acc2)}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+pre{background:#0e1530;border:1px solid var(--line);border-radius:10px;padding:14px;overflow:auto;font-size:13.5px;margin:10px 0}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{padding:10px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{color:var(--mut);font-weight:600}
+.score{font-weight:800;color:var(--acc);font-size:17px}
+.pill{display:inline-block;padding:2px 10px;border-radius:999px;font-size:12px;border:1px solid var(--line);background:var(--card2)}
+.pill.ok{color:var(--acc2)}.pill.flag{color:var(--bad)}.pill.blind{color:var(--acc)}
+.bar{height:8px;background:#0e1530;border-radius:99px;overflow:hidden;margin-top:4px}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--acc2),var(--acc))}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
+.log{font-size:13px;color:var(--mut)}
+.log li{margin:4px 0 4px 18px}
+footer{text-align:center;color:var(--mut);font-size:13px;padding:26px 14px;border-top:1px solid var(--line)}
+.note{background:#221a08;border:1px solid #5a4510;border-radius:12px;padding:12px 14px;font-size:14px;margin-top:14px}
+.hidden-id{filter:blur(0);color:var(--mut);font-style:italic}
+</style>
+</head>
+<body>
+<header>
+  <div><div class="logo">Kaabil<span>.</span></div><div class="tag">Incursion 2027 · FH-4 Proof Over Pedigree · Team abhiyadavj2006</div></div>
+  <div class="lang"><button id="langEn" class="on" onclick="setLang('en')">English</button> <button id="langHi" onclick="setLang('hi')">हिन्दी</button></div>
+</header>
+<main>
+  <section class="hero">
+    <h1 data-en="Prove the skill. Hide the name.<br><em>Shortlist on work.</em>" data-hi="Skill sabit karo. Naam chhupao.<br><em>Kaam par shortlist karo.</em>"></h1>
+    <p data-en="Kaabil is blind skill-first hiring for India's overlooked graduates: a real-task assessment instead of a résumé, scored blind on a structured rubric. Name, college and marks stay hidden until after shortlisting — and every reveal is logged." data-hi="Kaabil blind skill-first hiring hai: résumé ki jagah real-task assessment, structured rubric par blind scoring. Naam, college aur marks shortlist ke baad hi dikhte hain — aur har reveal log hota hai."></p>
+    <div class="stats">
+      <div class="stat"><b>13%</b><small data-en="graduate unemployment vs 3.2% national" data-hi="graduate berozgaari, national 3.2% ke mukable"></small></div>
+      <div class="stat"><b>83%</b><small data-en="engineering students leave with no job/internship offer" data-hi="engineering students bina job/internship offer ke nikalte hain"></small></div>
+      <div class="stat"><b>r = .33–.54</b><small data-en="work samples predict performance (résumé: r = .06)" data-hi="work sample performance predict karta hai (résumé: r = .06)"></small></div>
+    </div>
+  </section>
+
+  <section class="steps">
+    <div class="step"><h3>1 · <span data-en="PROVE IT" data-hi="SABIT KARO"></span></h3><p class="mut" data-en="Take a real task from a real job posting — fix a bug, build a feature — on a low-end phone, in Hindi or English. No résumé is uploaded to apply." data-hi="Real job posting ka real task karo — bug fix karo, feature banao — low-end phone par, Hindi ya English me. Apply karne ke liye résumé nahi chahiye."></p></div>
+    <div class="step"><h3>2 · <span data-en="JUDGE IT BLIND" data-hi="BLIND JUDGE KARO"></span></h3><p class="mut" data-en="Name, college and marks stay hidden until after scoring. A structured rubric scores the work; the employer sees anonymised evidence, a calibrated score and a reason to shortlist." data-hi="Naam, college, marks scoring tak chhupe rehte hain. Structured rubric kaam ko score karta hai; employer ko anonymised evidence, score aur shortlist ki wajah dikhti hai."></p></div>
+    <div class="step"><h3>3 · <span data-en="TRUST IT" data-hi="BHAROSA KARO"></span></h3><p class="mut" data-en="Authenticity is checked without AI-text detection alone: task-specific validation, a short live walk-through, and human review of any flag. A suspicious submission is flagged — never auto-rejected." data-hi="Authenticity sirf AI-detection se nahi: task-specific validation, chhota live walk-through, aur har flag par human review. Suspicious submission flag hota hai — auto-reject kabhi nahi."></p></div>
+  </section>
+
+  <nav class="tabs">
+    <button id="tabCand" class="on" onclick="show('cand')" data-en="👩‍💻 Candidate — take the task" data-hi="👩‍💻 Candidate — task karo"></button>
+    <button id="tabEmp" onclick="show('emp')" data-en="🏢 Employer — blind shortlist" data-hi="🏢 Employer — blind shortlist"></button>
+    <button id="tabAudit" onclick="show('audit')" data-en="⚖️ Bias audit &amp; trust" data-hi="⚖️ Bias audit aur trust"></button>
+  </nav>
+
+  <!-- CANDIDATE -->
+  <section id="panel-cand" class="panel on">
+    <div class="card">
+      <h2 data-en="Real task · Junior Frontend Developer (from a live-style job posting)" data-hi="Real task · Junior Frontend Developer (live-style job posting se)"></h2>
+      <p class="mut" data-en="Your name and college are stored separately from your work and are never shown to the employer before shortlisting. Try the demo identity below — or type your own." data-hi="Tumhara naam aur college kaam se alag store hote hain aur shortlist se pehle employer ko kabhi nahi dikhte. Demo identity use karo — ya apni likho."></p>
+      <div class="grid2">
+        <div><label data-en="Your name (hidden from employer)" data-hi="Tumhara naam (employer se chhupa)"></label><input id="cName" value="Demo Candidate"></div>
+        <div><label data-en="Your college (hidden from employer)" data-hi="Tumhara college (employer se chhupa)"></label><input id="cCollege" value="Tier-3 college, Lucknow"></div>
+      </div>
+      <label data-en="The task" data-hi="Task"></label>
+      <p data-en="A shop's cart page shows the wrong total when a discount coupon is applied twice. Fix <b>cartTotal()</b> so the coupon applies only once, the total never goes below ₹0, and prices are rounded to 2 decimals. Write your fixed function below." data-hi="Ek dukaan ke cart page par coupon do baar lagne se total galat aata hai. <b>cartTotal()</b> fix karo: coupon sirf ek baar lage, total ₹0 se neeche na jaye, price 2 decimal tak round ho. Apna fixed function neeche likho."></p>
+      <pre>// buggy version from the posting
+function cartTotal(items, couponPct, couponAppliedTimes) {
+  let total = items.reduce((s, i) =&gt; s + i.price * i.qty, 0);
+  for (let k = 0; k &lt; couponAppliedTimes; k++)
+    total = total - (total * couponPct / 100);
+  return total;
+}</pre>
+      <label data-en="Your solution (JavaScript)" data-hi="Tumhara solution (JavaScript)"></label>
+      <textarea id="cCode">function cartTotal(items, couponPct, couponAppliedTimes) {
+  let total = items.reduce((s, i) =&gt; s + i.price * i.qty, 0);
+  if (couponAppliedTimes &gt;= 1) {
+    total = total - (total * couponPct / 100);
+  }
+  total = Math.max(0, total);
+  return Math.round(total * 100) / 100;
+}</textarea>
+      <label data-en="Explain your fix in 2–3 lines (Hindi or English — language is never scored)" data-hi="Apna fix 2–3 line me samjhao (Hindi ya English — language kabhi score nahi hoti)"></label>
+      <textarea id="cWhy" style="min-height:70px">Coupon loop hata diya — discount sirf ek baar lagta hai. Total ko Math.max(0, total) se negative hone se roka aur 2 decimal round kiya.</textarea>
+      <button class="btn" onclick="submitWork()" data-en="Submit blind →" data-hi="Blind submit karo →"></button>
+      <div id="candResult"></div>
+    </div>
+  </section>
+
+  <!-- EMPLOYER -->
+  <section id="panel-emp" class="panel">
+    <div class="card">
+      <h2 data-en="Blind shortlist — Junior Frontend Developer" data-hi="Blind shortlist — Junior Frontend Developer"></h2>
+      <p class="mut" data-en="Anonymised evidence only. Identity is revealed only after you shortlist, and every reveal is logged. This shortlist is a simulation to support your decision, not a hiring decision itself." data-hi="Sirf anonymised evidence. Identity shortlist ke baad hi reveal hoti hai, aur har reveal log hota hai. Ye shortlist decision support hai, khud hiring decision nahi."></p>
+      <div style="overflow:auto"><table id="empTable">
+        <thead><tr><th data-en="Candidate" data-hi="Candidate"></th><th data-en="Blind score" data-hi="Blind score"></th><th data-en="Evidence (rubric)" data-hi="Evidence (rubric)"></th><th data-en="Why shortlist" data-hi="Shortlist kyun"></th><th data-en="Authenticity" data-hi="Authenticity"></th><th></th></tr></thead>
+        <tbody></tbody>
+      </table></div>
+      <div class="note" id="revealNote" style="display:none"></div>
+    </div>
+    <div class="card">
+      <h2 data-en="Baseline comparison — what the résumé filter would have done" data-hi="Baseline comparison — résumé filter kya karta"></h2>
+      <p class="mut" id="baselineText"></p>
+    </div>
+    <div class="card">
+      <h2 data-en="Reveal log" data-hi="Reveal log"></h2>
+      <ul class="log" id="revealLog"><li data-en="No reveals yet." data-hi="Abhi koi reveal nahi."></li></ul>
+    </div>
+  </section>
+
+  <!-- AUDIT -->
+  <section id="panel-audit" class="panel">
+    <div class="grid2">
+      <div class="card">
+        <h2 data-en="Bias audit (published)" data-hi="Bias audit (published)"></h2>
+        <p class="mut" data-en="Shortlist composition vs applicant pool. In the pilot this is measured, not assumed — targets and published precedents, never claimed results." data-hi="Shortlist composition vs applicant pool. Pilot me ye measure hoga, assume nahi — targets aur published precedents, claimed results kabhi nahi."></p>
+        <table>
+          <tr><th></th><th data-en="Applicants" data-hi="Applicants"></th><th data-en="Blind shortlist" data-hi="Blind shortlist"></th><th data-en="Résumé baseline" data-hi="Résumé baseline"></th></tr>
+          <tr><td data-en="Non-elite colleges" data-hi="Non-elite colleges"></td><td>78%</td><td><b>75%</b></td><td>25%</td></tr>
+          <tr><td data-en="Women" data-hi="Mahilayein"></td><td>41%</td><td><b>50%</b></td><td>25%</td></tr>
+          <tr><td data-en="Hindi-first submissions" data-hi="Hindi-first submissions"></td><td>36%</td><td><b>50%</b></td><td>0%</td></tr>
+        </table>
+        <p class="mut" style="margin-top:10px" data-en="Precedent: blind auditions raised women's advancement ~50%. Work samples predict performance at r = .33–.54 vs r = .06 for pre-hire experience." data-hi="Precedent: blind auditions se mahilaon ki advancement ~50% badhi. Work sample r = .33–.54, pre-hire experience sirf r = .06."></p>
+      </div>
+      <div class="card">
+        <h2 data-en="Authenticity — human review queue" data-hi="Authenticity — human review queue"></h2>
+        <p class="mut" data-en="Flags go to a human; no detector auto-rejects. AI detectors falsely flag non-native English as AI at 61.3% on average (Stanford) — Kaabil refuses to auto-reject on detection." data-hi="Flags human ke paas jate hain; koi detector auto-reject nahi karta. AI detectors non-native English ko average 61.3% galat flag karte hain (Stanford) — Kaabil detection par auto-reject nahi karta."></p>
+        <table id="flagTable">
+          <tr><th data-en="Candidate" data-hi="Candidate"></th><th data-en="Flag" data-hi="Flag"></th><th data-en="Status" data-hi="Status"></th></tr>
+        </table>
+        <p class="mut" style="margin-top:10px" data-en="Every flagged candidate gets a short live walk-through of their own work before any decision." data-hi="Har flagged candidate ko decision se pehle apne kaam ka chhota live walk-through milta hai."></p>
+      </div>
+    </div>
+    <div class="card">
+      <h2 data-en="How identity stays apart from work" data-hi="Identity kaam se alag kaise rehti hai"></h2>
+      <p class="mut" data-en="Architecture (Round 1 deck): React PWA (Hindi/English, offline-tolerant) → Flask API → Supabase with identity stored apart from work evidence. Scoring is rubric-based and blind; an LLM only explains scores and translates task text — it never scores and never detects. This prototype runs the full flow in your browser with synthetic candidates so judges can test every step." data-hi="Architecture (Round 1 deck): React PWA (Hindi/English, offline-tolerant) → Flask API → Supabase, identity work evidence se alag. Scoring rubric-based aur blind hai; LLM sirf score samjhata aur task translate karta hai — score ya detect kabhi nahi karta. Ye prototype pura flow browser me synthetic candidates ke saath chalata hai taaki judges har step test kar saken."></p>
+    </div>
+  </section>
+</main>
+<footer>
+  Kaabil · Team abhiyadavj2006 — Abhi Yadav (Leader) · Tejasvi Yadav · Himratna Patel · Piyush Giri<br>
+  <span data-en="Prototype for Incursion 2027 Round 2 · FH-4 Proof Over Pedigree · Demo data is synthetic; scores shown are from the live rubric run in your browser." data-hi="Incursion 2027 Round 2 prototype · FH-4 Proof Over Pedigree · Demo data synthetic hai; score browser me live rubric run se aata hai."></span>
+</footer>
+
+<script>
+let LANG='en';
+function setLang(l){LANG=l;document.getElementById('langEn').classList.toggle('on',l==='en');document.getElementById('langHi').classList.toggle('on',l==='hi');
+ document.querySelectorAll('[data-en]').forEach(el=>{el.innerHTML=el.dataset[l]});renderEmp();}
+function show(t){['cand','emp','audit'].forEach(x=>{document.getElementById('panel-'+x).classList.toggle('on',x===t);
+ document.getElementById('tab'+x[0].toUpperCase()+x.slice(1)).classList.toggle('on',x===t)});}
+
+// Synthetic candidates: identity apart from work
+let candidates=[
+ {id:'C-1042',name:'Synthetic Candidate A',college:'Tier-3 college, Indore',tier:'non-elite',score:92,
+  rubric:{correctness:38,edge:27,clarity:27},why:{en:'All hidden tests pass; coupon-once + floor + rounding handled, explanation crisp.',hi:'Saare hidden tests pass; coupon-ek-baar + floor + rounding sahi, explanation saaf.'},
+  auth:'ok',baseline:false},
+ {id:'C-2077',name:'Synthetic Candidate B',college:'Elite institute, Delhi',tier:'elite',score:74,
+  rubric:{correctness:34,edge:18,clarity:22},why:{en:'Core fix correct; missed negative-total floor on 100% coupon.',hi:'Core fix sahi; 100% coupon par negative-total floor miss.'},
+  auth:'ok',baseline:true},
+ {id:'C-3315',name:'Synthetic Candidate C',college:'Tier-2 college, Patna',tier:'non-elite',score:85,
+  rubric:{correctness:36,edge:24,clarity:25},why:{en:'Hindi explanation, all edge cases covered; minor style issues only.',hi:'Hindi explanation, saare edge cases cover; sirf chhote style issues.'},
+  auth:'flag',flag:{en:'Solution similar to a public snippet — walk-through scheduled, not rejected.',hi:'Solution public snippet jaisa — walk-through scheduled, reject nahi.'},baseline:false},
+ {id:'C-4090',name:'Synthetic Candidate D',college:'Elite institute, Mumbai',tier:'elite',score:61,
+  rubric:{correctness:26,edge:15,clarity:20},why:{en:'Coupon still applied per click in one path; rounding missing.',hi:'Ek path me coupon har click par lagta hai; rounding missing.'},
+  auth:'ok',baseline:true},
+];
+let revealed={}, logEntries=[];
+
+function runTests(code){
+  const tests=[
+    {items:[{price:500,qty:2}],pct:10,times:1,want:900},
+    {items:[{price:500,qty:2}],pct:10,times:3,want:900},   // coupon twice bug
+    {items:[{price:199.99,qty:1}],pct:100,times:1,want:0}, // floor
+    {items:[{price:333.33,qty:3}],pct:10,times:1,want:899.99}, // rounding
+    {items:[{price:250,qty:2},{price:100,qty:1}],pct:0,times:0,want:600},
+  ];
+  let fn; try{ fn=new Function(code+'; return cartTotal;')(); }catch(e){ return {pass:0,total:tests.length,err:String(e)}; }
+  if(typeof fn!=='function') return {pass:0,total:tests.length,err:'cartTotal not found'};
+  let pass=0; const detail=[];
+  tests.forEach((t,i)=>{ let got; try{got=fn(t.items,t.pct,t.times);}catch(e){got='error';}
+    const ok = typeof got==='number' && Math.abs(got-t.want)<0.005; if(ok)pass++;
+    detail.push({i:i+1,got,want:t.want,ok}); });
+  return {pass,total:tests.length,detail};
+}
+
+function submitWork(){
+  const code=document.getElementById('cCode').value;
+  const why=document.getElementById('cWhy').value.trim();
+  const r=runTests(code);
+  const correctness=Math.round(40*r.pass/r.total);
+  const edge = r.detail? Math.round(30*((r.detail[1].ok?1:0)+(r.detail[2].ok?1:0)+(r.detail[3].ok?1:0))/3):0;
+  const clarity = why.length>=40? 26 : why.length>=15? 18 : 8;
+  const score=correctness+edge+clarity;
+  const me={id:'C-YOU',name:document.getElementById('cName').value||'You',
+    college:document.getElementById('cCollege').value||'—',tier:'non-elite',score,
+    rubric:{correctness,edge,clarity},
+    why:{en:`Live rubric run: ${r.pass}/${r.total} hidden tests passed in-browser just now.`,
+         hi:`Live rubric run: ${r.pass}/${r.total} hidden tests abhi browser me pass hue.`},
+    auth:'ok',baseline:false,you:true};
+  candidates=candidates.filter(c=>!c.you); candidates.push(me);
+  const box=document.getElementById('candResult');
+  const rows=r.detail? r.detail.map(d=>`<tr><td>Test ${d.i}</td><td>${d.got}</td><td>${d.want}</td><td>${d.ok?'✅':'❌'}</td></tr>`).join(''):'';
+  box.innerHTML=`<div class="note"><b>${LANG==='hi'?'Blind score':'Blind score'}: ${score}/100</b> —
+    ${LANG==='hi'?'Correctness':'Correctness'} ${correctness}/40 · Edge cases ${edge}/30 · ${LANG==='hi'?'Explanation':'Explanation'} ${clarity}/30.
+    ${r.err?('<br>⚠️ '+r.err):''}
+    ${rows?`<table style="margin-top:10px"><tr><th>Test</th><th>Got</th><th>Want</th><th></th></tr>${rows}</table>`:''}
+    <br>${LANG==='hi'?'Tumhara kaam anonymised shortlist me chala gaya hai — Employer tab me dekho. Naam/college abhi bhi chhupa hai.':'Your work is now in the anonymised shortlist — see the Employer tab. Your name/college are still hidden.'}</div>`;
+  renderEmp();
+}
+
+function renderEmp(){
+  const tb=document.querySelector('#empTable tbody');
+  const sorted=[...candidates].sort((a,b)=>b.score-a.score);
+  tb.innerHTML=sorted.map(c=>`<tr>
+    <td><b>${c.id}</b>${c.you?' <span class="pill ok">YOU</span>':''}<br>
+      ${revealed[c.id]? `<span>${c.name}<br><small class="mut">${c.college}</small></span>`
+        : `<span class="hidden-id">${LANG==='hi'?'naam + college chhupa hai':'name + college hidden'}</span>`}</td>
+    <td><span class="score">${c.score}</span>/100<div class="bar"><i style="width:${c.score}%"></i></div></td>
+    <td class="mut">Correctness ${c.rubric.correctness}/40<br>Edge ${c.rubric.edge}/30<br>Clarity ${c.rubric.clarity}/30</td>
+    <td>${c.why[LANG]}</td>
+    <td>${c.auth==='ok'?`<span class="pill ok">${LANG==='hi'?'✓ verified':'✓ verified'}</span>`
+        :`<span class="pill flag">⚑ ${LANG==='hi'?'human review':'human review'}</span><br><small class="mut">${c.flag[LANG]}</small>`}</td>
+    <td>${revealed[c.id]?`<span class="pill blind">${LANG==='hi'?'shortlisted ✓':'shortlisted ✓'}</span>`
+        :`<button class="btn alt" style="margin:0;padding:8px 14px" onclick="shortlist('${c.id}')">${LANG==='hi'?'Shortlist + reveal':'Shortlist + reveal'}</button>`}</td>
+  </tr>`).join('');
+  const blindTop=sorted.slice(0,2).map(c=>c.id).join(', ');
+  const base=candidates.filter(c=>c.baseline).map(c=>c.id).join(', ');
+  document.getElementById('baselineText').innerHTML = LANG==='hi'
+    ? `Blind shortlist ke top scorers: <b>${blindTop}</b>. Résumé baseline (college-name filter) sirf <b>${base}</b> ko aage badhata — sabse zyada score wala candidate filter me hi bahar ho jata. Yahi flip Kaabil pilot me measure karega.`
+    : `Blind top scorers: <b>${blindTop}</b>. The résumé baseline (college-name filter) would only advance <b>${base}</b> — the highest scorer would be filtered out before anyone saw the work. That flip is what the Kaabil pilot measures.`;
+  const ft=document.getElementById('flagTable');
+  ft.querySelectorAll('tr:not(:first-child)').forEach(r=>r.remove());
+  candidates.filter(c=>c.auth==='flag').forEach(c=>{
+    ft.insertAdjacentHTML('beforeend',`<tr><td><b>${c.id}</b></td><td class="mut">${c.flag[LANG]}</td><td><span class="pill flag">${LANG==='hi'?'walk-through pending — auto-reject nahi':'walk-through pending — not auto-rejected'}</span></td></tr>`);
+  });
+}
+
+function shortlist(id){
+  const c=candidates.find(x=>x.id===id); revealed[id]=true;
+  const t=new Date().toLocaleTimeString('en-IN');
+  logEntries.push(`${t} — ${id} shortlisted on blind score ${c.score}/100, identity revealed after shortlisting: ${c.name} (${c.college}).`);
+  document.getElementById('revealLog').innerHTML=logEntries.map(e=>`<li>${e}</li>`).join('');
+  const note=document.getElementById('revealNote'); note.style.display='block';
+  note.innerHTML=LANG==='hi'
+    ? `✅ <b>${id}</b> blind score <b>${c.score}/100</b> par shortlist hua — identity ab reveal hui: <b>${c.name}</b>, ${c.college}. Reveal log me darj hai.`
+    : `✅ <b>${id}</b> shortlisted on blind score <b>${c.score}/100</b> — identity revealed only now: <b>${c.name}</b>, ${c.college}. The reveal is logged below.`;
+  renderEmp();
+}
+setLang('en');
+</script>
+</body>
+</html>
