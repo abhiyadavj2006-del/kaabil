@@ -13,7 +13,7 @@ The college name decides who gets seen — not the skill. 13% of graduates are u
 3. **Trust it** — authenticity without AI-text detection alone: task-specific validation, a short live walk-through, human review of any flag. A suspicious submission is flagged — never auto-rejected (detectors falsely flag non-native English at 61.3% on average, Stanford).
 
 ## Prototype (this repo)
-A working web prototype of the full flow — open `index.html` or the live demo:
+A working web prototype of the full flow — open `index.html` or the live demo: **https://kaabil-mu.vercel.app**
 
 - **Candidate flow** — Hindi/English toggle, real task (fix the double-coupon cart bug), solution runs against 5 hidden tests **live in the browser**, structured rubric score (Correctness /40, Edge cases /30, Explanation /30). Identity fields are kept apart from work.
 - **Employer blind shortlist** — anonymised candidates ranked by blind score with evidence and "why shortlist"; identity reveals only on shortlist, with a reveal log.
